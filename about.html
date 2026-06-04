@@ -7,16 +7,41 @@
     <style>
         /* Общие стили */
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { color: #333; line-height: 1.6; background-color: #fff; }
-        a { text-decoration: none; color: inherit; }
+        body { color: #333; line-height: 1.6; background-color: #fff; padding-top: 80px; } /* Отступ под фиксированную шапку */
+        a { text-decoration: none; color: inherit; transition: color 0.3s; }
+        a:hover { color: #2ecc71; }
 
-        /* Шапка сайта */
-        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 10%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        /* ИДЕНТИЧНАЯ ШАПКА ИЗ INDEX (ФИКСИРОВАННАЯ) */
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 10px 10%; 
+            background: #fff; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+            position: fixed; 
+            top: 0; 
+            left: 0;
+            width: 100%;
+            z-index: 1000; 
+        }
         .logo { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 24px; }
         .logo img { width: 220px; height: 60px; }
-        nav ul { display: flex; list-style: none; gap: 20px; }
-        nav a { font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
-        nav a:hover, nav a.active { color: #2ecc71; }
+        
+        .header-contacts-top {
+            font-size: 13px;
+            color: #666;
+            text-align: right;
+            line-height: 1.4;
+        }
+        .header-contacts-top a {
+            font-weight: bold;
+            color: #333;
+        }
+
+        nav ul { display: flex; list-style: none; gap: 20px; align-items: center; }
+        nav a { font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+        nav a.active { color: #2ecc71; }
 
         /* Контент О нас */
         .about-section { padding: 60px 10%; text-align: center; }
@@ -43,32 +68,41 @@
         .team-card p { font-size: 14px; color: #666; margin-bottom: 5px; }
         .team-card .exp { color: #2ecc71; font-weight: bold; font-size: 13px; }
 
-        /* Подвал */
-        footer { background: #111; color: #fff; padding: 40px 10%; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; margin-top: 60px; }
-        .footer-logo { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 20px; }
-        .footer-logo img { width: 220px; height: 60px; }
-        .footer-contacts p { margin-bottom: 5px; }
+        /* ИДЕНТИЧНЫЙ ФУТЕР ИЗ INDEX */
+        footer { background: #111; color: #ccc; padding: 60px 10% 30px 10%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; font-size: 14px; text-align: left; margin-top: 60px; }
+        .footer-col h4 { color: #fff; font-size: 16px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col p { margin-bottom: 10px; line-height: 1.5; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #ccc; }
+        .footer-col ul li a:hover { color: #2ecc71; }
+        .footer-logo-side { display: flex; flex-direction: column; gap: 15px; }
+        .footer-logo-side img { width: 200px; height: auto; }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { display: inline-block; width: 35px; height: 35px; background: #222; border-radius: 50%; text-align: center; line-height: 35px; color: #fff; font-weight: bold; transition: 0.3s; }
+        .social-links a:hover { background: #2ecc71; }
+        .footer-bottom { grid-column: span 4; border-top: 1px solid #222; padding-top: 20px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px; color: #666; }
 
-        /* ================= АДАПТИВНОСТЬ ================= */
+        /* Адаптивность */
         @media (max-width: 968px) {
-            header { padding: 15px 5%; }
+            header { padding: 10px 5%; }
+            nav ul { gap: 15px; }
             .about-section { padding: 40px 5%; }
             .about-main { flex-direction: column; gap: 30px; }
             .team-section { padding: 40px 5%; }
-            footer { padding: 30px 5%; }
+            footer { grid-template-columns: repeat(2, 1fr); padding: 40px 5%; gap: 30px; }
+            .footer-bottom { grid-column: span 2; }
         }
-
         @media (max-width: 640px) {
-            header { flex-direction: column; gap: 15px; text-align: center; padding: 15px 2%; }
-            nav ul { gap: 12px; flex-wrap: wrap; justify-content: center; }
-            nav a { font-size: 12px; }
-            
+            header { flex-direction: column; gap: 10px; text-align: center; padding: 15px 5%; position: relative; }
+            body { padding-top: 0; }
+            .header-contacts-top { text-align: center; }
+            nav ul { gap: 10px; flex-wrap: wrap; justify-content: center; }
             .about-section h1 { font-size: 28px; }
             .about-stats { grid-template-columns: 1fr; gap: 15px; }
             .team-section h2 { font-size: 26px; }
-            
-            footer { flex-direction: column; text-align: center; gap: 25px; }
-            .footer-logo { justify-content: center; }
+            footer { grid-template-columns: 1fr; }
+            .footer-bottom { grid-column: span 1; flex-direction: column; gap: 15px; text-align: center; }
         }
     </style>
 </head>
@@ -84,21 +118,30 @@
                 <li><a href="about.html" class="active">О нас</a></li>
                 <li><a href="catalog.html">Каталог</a></li>
                 <li><a href="https://drive.google.com/file/d/1m2DJBoUZEQMeDpSTWpIIGjSPqdWwUONL/view?usp=sharing" target="_blank">Расписание</a></li>
-                <li><a href="index.html#reviews">Отзывы</a></li>
             </ul>
         </nav>
+        <div class="header-contacts-top">
+            <p>📍 проспект Приозёрный, д. 22</p>
+            <p><a href="tel:+73466000000">️+7 (3466) 00-00-00</a></p>
+        </div>
     </header>
 
     <section class="about-section">
-        <h1>О нас</h1>
+        <h1>О нашем комплексе</h1>
         <div class="about-main">
             <div class="about-text">
-                <p>👑"<span style="color: #2ecc71;">Афродитт</span>" — это не просто спортивный комплекс, это пространство, созданное для того, чтобы помогать людям находить баланс между физической силой и внутренним спокойствием. Мы верим, что спорт должен приносить радость и вдохновение, поэтому объединили под одной крышей самые разные направления. Наша цель — создать поддерживающее сообщество, где каждый клиент чувствует себя уверенно на пути к счастливой, здоровой и активной жизни.</p>
+                <p>Добро пожаловать в спортивный комплекс "Афродитт" — пространство, созданное для раскрытия вашего физического потенциала и достижения внутренней гармонии. Мы объединили под одной крышей три ключевых направления, которые помогут вам построить сильное, гибкое и выносливое тело.</p>
+                <p>Наша цель — сделать спорт доступным и увлекательным для каждого, независимо от уровня подготовки. Мы гордимся нашей командой профессиональных инструкторов, современным оборудованием и атмосферой, которая мотивирует двигаться вперед каждый день.</p>
+                
                 <div class="about-stats">
-                    <div class="stat-item"><strong>Год открытия:</strong><span>2024</span></div>
-                    <div class="stat-item"><strong>Более 5К+</strong><span>Посещений</span></div>
-                    <div class="stat-item"><strong>Более 100+</strong><span>Довольных отзывов</span></div>
-                    <div class="stat-item"><strong>3 зоны</strong><span>для спорта</span></div>
+                    <div class="stat-item">
+                        <strong>1500+ кв.м</strong>
+                        <span>Общая площадь для тренировок и отдыха</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>15+ тренеров</strong>
+                        <span>Сертифицированные специалисты и мастера спорта</span>
+                    </div>
                 </div>
             </div>
             <div class="about-img">
@@ -108,50 +151,67 @@
     </section>
 
     <section class="team-section">
-        <h2>Персонал</h2>
+        <h2>Наша Команда</h2>
         <div class="team-grid">
             <div class="team-card">
-                <img src="свекольникова о нас.png" alt="Савельникова Анна">
-                <h3>Свекольникова Анна</h3>
-                <p>Общий тренер, Йога</p>
-                <p class="exp">Стаж работы: 7 лет</p>
-            </div>
-            <div class="team-card">
-                <img src="Баланчук о нас.png" alt="Балакирева Ирина">
+                <img src="Баланчук о нас.png" alt="Баланчук Ирина">
                 <h3>Баланчук Ирина</h3>
                 <p>Персональный Тренер, Скалодром</p>
                 <p class="exp">Стаж работы: 6 лет</p>
             </div>
             <div class="team-card">
-                <img src="Бухляндова о нас.png" alt="Титова Кристина">
+                <img src="Бухляндова о нас.png" alt="Филан Бухляндова">
                 <h3>Филан Бухляндова</h3>
                 <p>Общий инструктор, Плавание</p>
-                <p class="exp">Стаж работы: 5 года</p>
+                <p class="exp">Стаж работы: 5 лет</p>
             </div>
             <div class="team-card">
-                <img src="колодин о нас.png" alt="Прохорова Анна">
+                <img src="колодин о нас.png" alt="Алексей Колодин">
                 <h3>Алексей Колодин</h3>
                 <p>Общий инструктор, Скалодром</p>
                 <p class="exp">Стаж работы: 4 года</p>
             </div>
             <div class="team-card">
-                <img src="Бушидов о нас.png" alt="Романов Максим">
+                <img src="Бушидов о нас.png" alt="Сайтан Бушидов">
                 <h3>Сайтан Бушидов</h3>
-                <p>Персональный тренер, Плаванье</p>
+                <p>Персональный тренер, Плавание</p>
                 <p class="exp">Стаж работы: 9 лет</p>
             </div>
         </div>
     </section>
 
     <footer>
-        <div class="footer-logo">
-            <img src="лого.png" alt="Логотип">
-            <span>Спортивный Комплекс "<span style="color: #2ecc71;">Афродитт</span>"</span>
+        <div class="footer-col footer-logo-side">
+            <img src="лого.png" alt="Афродитт">
+            <p>Современный спортивный комплекс для всей семьи. Найдите свой идеальный путь к здоровью, балансу и спортивным достижениям.</p>
         </div>
-        <div class="footer-contacts">
-            <p>📍 г. Нижневартовск, проспект Приозёрный, д. 22, БЦ «Гармония»</p>
-            <p>✉️ аfroditonelove@gmail.com</p>
-            <p>📞 8-926-877-24-19</p>
+        <div class="footer-col">
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="catalog.html">Каталог услуг</a></li>
+                <li><a href="https://drive.google.com/file/d/1m2DJBoUZEQMeDpSTWpIIGjSPqdWwUONL/view?usp=sharing" target="_blank">Расписание</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Контакты</h4>
+            <p>📞 <strong>Телефон:</strong> <a href="tel:+73466000000">+7 (3466) 00-00-00</a></p>
+            <p>📍 <strong>Адрес:</strong> г. Нижневартовск, проспект Приозёрный, д. 22, БЦ "Олимп"</p>
+            <p>✉️ <strong>Email:</strong> info@afrodite-sport.ru</p>
+        </div>
+        <div class="footer-col">
+            <h4>Мы в соцсетях</h4>
+            <p>Следите за нашими новостями, акциями и специальными предложениями в социальных сетях:</p>
+            <div class="social-links">
+                <a href="#" target="_blank">VK</a>
+                <a href="#" target="_blank">TG</a>
+                <a href="#" target="_blank">YT</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; И. О. Фамилия, 2026</p>
+            <p>Все права защищены.</p>
         </div>
     </footer>
 
